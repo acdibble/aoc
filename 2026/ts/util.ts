@@ -17,3 +17,11 @@ export const translate = (coord: Coord, vector: Vector) =>
   ({ x: coord.x + vector.x, y: coord.y + vector.y }) as Coord;
 
 export const rotateCounterclockwise = ({ x, y }: Vector) => ({ x: -y, y: x }) as Vector;
+
+export const report = (label: string, cb: () => unknown) => {
+  const start = performance.now();
+  const result = cb();
+  const end = performance.now();
+  console.log(label, result);
+  console.log((end - start).toFixed(3), 'ms');
+};
