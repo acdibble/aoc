@@ -11,7 +11,7 @@ export type Point2D = { x: number; y: number };
 export type Coord = Branded<Point2D, 'coord'>;
 export type Vector = Branded<Point2D, 'vector'>;
 
-export const parsePoint2D = <T extends Point2D>(string: string) => {
+const parsePoint2D = <T extends Point2D>(string: string) => {
   const [x, y] = string.split(',').map(Number);
   assert(x !== undefined && Number.isFinite(x));
   assert(y !== undefined && Number.isFinite(y));
